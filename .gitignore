@@ -1,0 +1,7 @@
+
+# herdr runtime artifacts
+config/herdr/*.log
+config/herdr/*.sock*
+config/herdr/session.json
+config/herdr/session-snapshots/
+config/herdr/.plugins.lock
