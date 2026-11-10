@@ -1,0 +1,31 @@
+# ~/.dotfiles/config/starship.toml
+
+# Clean single-line prompt layout with custom glyphs
+format = """
+$directory\
+$git_branch\
+$git_status\
+$character"""
+
+# Don't add an extra blank line before prompt
+add_newline = false
+
+[directory]
+style = "bold cyan"
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+
+[git_branch]
+symbol = " "
+style = "bold purple"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold red"
+format = "([$all_status$ahead_behind]($style) )"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
