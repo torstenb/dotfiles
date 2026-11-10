@@ -1,0 +1,19 @@
+# ~/.dotfiles/mise.toml
+
+[tools]
+tmux = "latest"
+starship = "latest"
+
+[bootstrap.packages]
+"brew:herdr"                          = "latest"
+"brew-cask:alacritty"                 = "latest"
+"brew-cask:font-jetbrains-mono-nerd-font" = "latest"
+
+[dotfiles]
+"~/.zshrc"                  = "zshrc"
+"~/.config/mise/config.toml"= "mise.toml"
+"~/.config/alacritty"       = "config/alacritty"
+"~/.config/tmux"            = "config/tmux"
+"~/.config/herdr"           = "config/herdr"
+"~/.config/starship.toml"   = "config/starship.toml"
+
