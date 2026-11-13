@@ -1,4 +1,8 @@
 onboarding = false
+
+[keys]
+prefix = "ctrl+a"
+
 [ui]
 # Agent panel ordering: "spaces" (grouped by space) or "priority" (attention queue).
 # "workspaces" is accepted as an alias for "spaces".
