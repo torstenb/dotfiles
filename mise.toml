@@ -1,19 +1,77 @@
 # ~/.dotfiles/mise.toml
+# macOS on Apple Silicon
+# [tools]: standalone executables installed and versioned by mise.
+# [bootstrap.packages]: Homebrew formulae, applications, fonts, and shell plugins.
+# [bootstrap.repos]: configuration repositories cloned during bootstrap.
 
 [tools]
-tmux = "latest"
-starship = "latest"
+tmux = "latest"             # Keep terminal sessions running with windows and split panes.
+starship = "latest"         # Show a customizable prompt with directory and Git information.
+fzf = "latest"              # Interactively filter and choose from files, history, and other lists.
+jq = "latest"               # Read, filter, and transform JSON on the command line.
+fd = "latest"               # Find files and directories by name.
+ripgrep = "latest"          # Search text inside files quickly; provides the rg command.
+lsd = "latest"              # List files with colors, icons, and optional tree views.
+neovim = "latest"           # Install the nvim editor that runs the LazyVim configuration below.
+tree-sitter = "latest"      # Build syntax parsers used by LazyVim's nvim-treesitter plugin.
+lazygit = "latest"          # Terminal UI for Git commands; used by LazyVim's <leader>gg shortcut.
+gh = "latest"               # GitHub CLI for managing repositories, pull requests, and issues from the terminal.
+codex = "latest"            # OpenAI's coding agent for working with code in the terminal.
+antigravity-cli = "latest"  # Google's AI coding agent for terminal development workflows.
 
 [bootstrap.packages]
-"brew:herdr"                          = "latest"
-"brew-cask:alacritty"                 = "latest"
-"brew-cask:font-jetbrains-mono-nerd-font" = "latest"
+"brew:herdr" = "latest"                              # Manage persistent terminal workspaces, tabs, panes, and coding agents.
+"brew:zsh-autosuggestions" = "latest"                # Suggest commands as faint text while typing, based on shell history.
+"brew:zsh-syntax-highlighting" = "latest"             # Color commands and shell syntax as you type to help catch mistakes.
+"brew:zstd" = "latest"                               # Compress and decompress files using fast Zstandard compression.
+"brew:midnight-commander" = "latest"                 # Browse and manage files in two terminal panels; provides the mc command.
+"brew-cask:alacritty" = "latest"                     # Run a fast, GPU-accelerated terminal emulator.
+"brew-cask:font-jetbrains-mono-nerd-font" = "latest"  # Display coding text and the icons used by terminal tools and Neovim.
+"brew-cask:opensuperwhisper" = "latest"               # Dictate and transcribe speech locally on macOS using Whisper.
+
+[bootstrap.repos]
+# LazyVim is a Neovim configuration, rather than a standalone executable.
+# Seed its starter configuration; nvim installs its plugins on first launch.
+# Keep this checkout's .git directory while mise manages it as a repository.
+# No ref: later bootstrap runs do not advance the starter to a newer commit.
+"~/.config/nvim" = { url = "https://github.com/LazyVim/starter.git" }
 
 [dotfiles]
-"~/.zshrc"                  = "zshrc"
-"~/.config/mise/config.toml"= "mise.toml"
-"~/.config/alacritty"       = "config/alacritty"
-"~/.config/tmux"            = "config/tmux"
-"~/.config/herdr"           = "config/herdr"
-"~/.config/starship.toml"   = "config/starship.toml"
+"~/.zshrc" = "zshrc"                              # Zsh startup settings, aliases, mise activation, and plugin loading.
+"~/.config/mise/config.toml" = "mise.toml"          # Make this configuration available globally.
+"~/.config/alacritty" = "config/alacritty"          # Terminal appearance and keyboard shortcuts.
+"~/.config/tmux" = "config/tmux"                   # Tmux session, pane, and keybinding settings.
+"~/.config/herdr" = "config/herdr"                 # Herdr workspace, interface, and keybinding settings.
+"~/.config/starship.toml" = "config/starship.toml"  # Prompt appearance and displayed information.
+
+# Remember:
+# Zsh plugins above must also be sourced by zshrc; installation alone does not enable them.
+# LazyVim also needs Git and a C compiler; Apple's Command Line Tools supply both.
+
+[tasks.check-updates]
+description = "Check for updates to configured tools, formulae, and casks"
+run = [
+  "mise outdated",
+  "mise bootstrap packages upgrade --dry-run",
+]
+
+[tasks.update]
+description = "Install missing and upgrade configured tools, formulae, and casks"
+run = "mise bootstrap --upgrade --only tools,packages --yes"
+
+[tasks.check-cleanup]
+description = "Preview unused tool versions and undeclared packages"
+run = [
+  "mise prune --dry-run",
+  "mise bootstrap packages prune --manager brew --dry-run",
+  "mise bootstrap packages prune --manager brew-cask --dry-run",
+]
+
+[tasks.cleanup]
+description = "Remove unused tool versions and undeclared packages"
+run = [
+  "mise prune --yes",
+  "mise bootstrap packages prune --manager brew --yes",
+  "mise bootstrap packages prune --manager brew-cask --yes",
+]
 
