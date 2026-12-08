@@ -21,63 +21,25 @@ Tool versions use `latest`, so a new installation can receive newer releases tha
 
 Installing an application or coding agent does not sign you into its service. Complete any required account setup separately.
 
-## Install on a new Mac
+## Setup
 
-### 1. Install Apple's Command Line Tools
+For macOS on Apple Silicon. Review the configuration and back up any existing dotfiles you want to keep before applying it.
 
-These provide Git and the compiler needed by the editor setup:
+Install Apple's Command Line Tools and wait for the installer to finish. Skip this step if they are already installed:
 
 ```zsh
 xcode-select --install
 ```
 
-Complete the installer before continuing. Skip this step if the Command Line Tools are already installed.
-
-### 2. Install mise
-
-Use the [mise installer](https://mise.jdx.dev/getting-started.html):
+Install mise, clone this repository into `~/.dotfiles`, and apply the setup:
 
 ```zsh
-curl -fsSL https://mise.run | sh
-~/.local/bin/mise --version
+curl -fsSL https://mise.run | sh && ~/.local/bin/mise bootstrap --from https://github.com/torstenb/dotfiles.git --from-dir "$HOME/.dotfiles"
 ```
 
-The shell configuration in this repository expects mise at `~/.local/bin/mise`.
+Follow the prompts, then open a new terminal session. Launch `nvim` once to let LazyVim install its plugins. If Alacritty cannot find the Nerd Font, restart the Mac.
 
-Homebrew does not need to be installed separately. mise installs the declared Homebrew formulae and casks directly. This does not install the `brew` command. See the [mise Homebrew documentation](https://mise.jdx.dev/bootstrap/packages/brew.html).
-
-### 3. Clone this repository
-
-Use the HTTPS clone URL from this repository's **Code** menu on GitHub. Keep the checkout in a permanent location, such as `~/.dotfiles`.
-
-The commands below assume the checkout is available at `~/.dotfiles`. Adjust the directory if you keep it elsewhere.
-
-### 4. Review and apply the configuration
-
-Review `mise.toml`, `zshrc`, and the files under `config/`. Back up existing configuration files that you want to keep before applying the dotfiles.
-
-```zsh
-cd ~/.dotfiles
-~/.local/bin/mise trust
-~/.local/bin/mise bootstrap --dry-run
-~/.local/bin/mise bootstrap
-```
-
-Bootstrap installs the declared packages and tools, clones the LazyVim starter, and deploys the dotfiles. Follow any prompts, including requests to create the Homebrew prefix.
-
-Start a fresh Zsh session after bootstrap finishes:
-
-```zsh
-exec zsh
-```
-
-Then launch Neovim to let LazyVim install its plugins:
-
-```zsh
-nvim
-```
-
-If the installed Nerd Font is missing from Font Book or Alacritty falls back to another font, restart the Mac. A restart resolved this during the original setup.
+Homebrew does not need to be installed separately. mise installs the declared formulae and casks directly, without installing the `brew` command. See [bootstrap from a repository](https://mise.jdx.dev/bootstrap/from-repository.html) and [Homebrew packages](https://mise.jdx.dev/bootstrap/packages/brew.html).
 
 ## Repository layout
 
