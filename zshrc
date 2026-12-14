@@ -19,7 +19,10 @@ autoload -Uz compinit
 compinit
 
 # Optional short name for a detailed listing; leaves ls available.
-alias ll='lsd -la'
+alias ll='lsd -lh --group-directories-first'
+alias lla='lsd -lhA --group-directories-first'
+alias ls='lsd -h --group-directories-first'
+alias lsa='lsd -hA --group-directories-first'
 
 # Enable fuzzy history search and file selection
 source <(fzf --zsh)
