@@ -76,6 +76,8 @@ The shell adds `/opt/homebrew/bin` to `PATH` before activating mise, making comm
 
 ## Maintenance
 
+For initial installation, follow [Setup](#setup). Run `mise bootstrap --only dotfiles` only after the LazyVim checkout at `~/.config/nvim` exists.
+
 Run these tasks from the dotfiles checkout:
 
 | Command | Purpose |

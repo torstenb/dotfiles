@@ -50,6 +50,13 @@ antigravity-cli = "latest"  # Google's AI coding agent for terminal development 
 "~/.config/starship.toml" = "config/starship.toml"  # Prompt appearance and displayed information.
 "~/.local/share/mc/skins/tokyonight.ini" = "config/mc/skins/tokyonight.ini" # Midnight Commander Tokyo Night skin.
 
+# Keep locally generated LazyVim files out of the starter checkout's Git status.
+[dotfiles."~/.config/nvim/.git/info/exclude/lazyvim-local"]
+block = """
+/lazy-lock.json
+/lazyvim.json
+"""
+
 # Remember:
 # Zsh plugins above must also be sourced by zshrc; installation alone does not enable them.
 # LazyVim also needs Git and a C compiler; Apple's Command Line Tools supply both.
