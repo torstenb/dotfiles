@@ -3,6 +3,11 @@
 # [tools]: standalone executables installed and versioned by mise.
 # [bootstrap.packages]: Homebrew formulae, applications, fonts, and shell plugins.
 # [bootstrap.repos]: configuration repositories cloned during bootstrap.
+# [tasks]: named commands for checking updates, upgrading tools and packages, and cleaning up unused installations.
+# [env]: environment variables applied by mise, including application theme settings.
+
+[env]
+MC_SKIN = "tokyonight" # Use the Midnight Commander skin deployed below.
 
 [tools]
 tmux = "latest"             # Keep terminal sessions running with windows and split panes.
@@ -43,6 +48,7 @@ antigravity-cli = "latest"  # Google's AI coding agent for terminal development 
 "~/.config/tmux" = "config/tmux"                   # Tmux session, pane, and keybinding settings.
 "~/.config/herdr" = "config/herdr"                 # Herdr workspace, interface, and keybinding settings.
 "~/.config/starship.toml" = "config/starship.toml"  # Prompt appearance and displayed information.
+"~/.local/share/mc/skins/tokyonight.ini" = "config/mc/skins/tokyonight.ini" # Midnight Commander Tokyo Night skin.
 
 # Remember:
 # Zsh plugins above must also be sourced by zshrc; installation alone does not enable them.
