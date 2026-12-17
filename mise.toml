@@ -8,6 +8,8 @@
 
 [env]
 MC_SKIN = "tokyonight" # Use the Midnight Commander skin deployed below.
+EDITOR = "nvim" # Use Neovim in Midnight Commander
+VISUAL = "nvim" # Use Neovim in CLI tools (git, gh, crontab, etc.)
 
 [tools]
 tmux = "latest"             # Keep terminal sessions running with windows and split panes.

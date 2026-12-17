@@ -18,11 +18,19 @@ eval "$(starship init zsh)"
 autoload -Uz compinit
 compinit
 
+# Explicitly set keybindings to either Emacs/Bash or vim
+bindkey -e # Emacs/Bash-style shortcuts
+# bindkey -v # Vim shortcuts
+
 # Optional short name for a detailed listing; leaves ls available.
 alias ll='lsd -lh --group-directories-first'
 alias lla='lsd -lhA --group-directories-first'
 alias ls='lsd -h --group-directories-first'
 alias lsa='lsd -hA --group-directories-first'
+
+# Optional replacement of vim command
+alias vi='nvim'
+alias vim='nvim'
 
 # Enable fuzzy history search and file selection
 source <(fzf --zsh)
