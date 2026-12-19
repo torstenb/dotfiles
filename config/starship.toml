@@ -2,6 +2,7 @@
 
 # Clean single-line prompt layout with custom glyphs
 format = """
+$hostname\
 $directory\
 $git_branch\
 $git_status\
@@ -9,6 +10,13 @@ $character"""
 
 # Don't add an extra blank line before prompt
 add_newline = false
+
+[hostname]
+ssh_only = true
+ssh_symbol = "\U000f08c0 "
+format = "[$ssh_symbol$hostname]($style) "
+style = "bold yellow"
+disabled = false
 
 [directory]
 style = "bold cyan"
