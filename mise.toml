@@ -51,6 +51,7 @@ antigravity-cli = "latest"  # Google's AI coding agent for terminal development 
 "~/.config/herdr" = "config/herdr"                 # Herdr workspace, interface, and keybinding settings.
 "~/.config/starship.toml" = "config/starship.toml"  # Prompt appearance and displayed information.
 "~/.local/share/mc/skins/tokyonight.ini" = "config/mc/skins/tokyonight.ini" # Midnight Commander Tokyo Night skin.
+"~/.config/git/config" = "config/git/config"       # Shared Git defaults (XDG path); includes untracked ~/.config/git/config.personal for identity
 
 # Keep locally generated LazyVim files out of the starter checkout's Git status.
 [dotfiles."~/.config/nvim/.git/info/exclude/lazyvim-local"]

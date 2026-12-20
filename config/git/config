@@ -1,0 +1,14 @@
+# Shared Git configuration (XDG path: ~/.config/git/config)
+# Personal identity (user.name, user.email) is intentionally kept out of this
+# public repo and loaded from the untracked local file below.
+[include]
+    path = ~/.config/git/config.personal
+
+[init]
+    defaultBranch = main   # Use "main" as the default branch name for new repositories
+
+[pull]
+    rebase = true   # Rebase local commits on top of upstream changes instead of creating merge commits
+
+[fetch]
+    prune = true    # Automatically delete stale local references to remote branches that were deleted on the server (e.g., after PR merges)
